@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Check</title>
+    <link rel="stylesheet" href="istyle.css">
+    <link rel="icon" type="image/png" href="../logo.png">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Verification</h1>
+        <input type="text" id="userId" placeholder="Enter User ID"><br />
+        <button onclick="checkUser()">Check</button>
+        <button onclick="clearInput()" style="background-color: red;">Clear</button>
+        <center>
+            <div id="updateForm" style="display: none;">
+                <h2>Update Donor Details</h2>
+                <div class="form-group">
+                    <label for="location">Location:</label>
+                    <input type="text" id="location">
+                </div>
+                <div class="form-group">
+                    <label for="mobilep">Contact:</label>
+                    <input type="number" id="mobilep">
+                </div>
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age">
+                </div>
+                <div class="form-group">
+                    <label for="height">Height:</label>
+                    <input type="number" id="height">
+                </div>
+                <div class="form-group">
+                    <label for="weight">Weight:</label>
+                    <input type="number" id="weight">
+                </div>
+                <div class="form-group">
+                    <label for="lastDonation">Donation Date:</label>
+                    <input type="date" id="lastDonation">
+                </div>
+                <button onclick="updateUser()">Update</button>
+            </div>
+        </center>
+        <button onclick="window.location.href='../home/index.html'" style="background-color:blue;">Back</button>
+    </div>
+    <button onclick="window.location.href='donor.html'">New Donor</button>
+    <script>
+        function clearInput() {
+            document.getElementById("userId").value = "";
+        }
+        async function checkUser() {
+            const userId = document.getElementById("userId").value;
+            if (!userId) {
+                alert("Please enter a User ID");
+                return;
+            }
+            try {
+                const response = await fetch("http://localhost:3000/check-user", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ userId })
+                });
+                const data = await response.json();
+                if (data.exists) {
+                    if (data.eligible) {
+                        document.getElementById("updateForm").style.display = "block";
+                        document.getElementById("location").value = data.user.location || "";
+                        document.getElementById("mobilep").value = data.user.mobile || "";
+                        document.getElementById("age").value = data.user.age || "";
+                        document.getElementById("height").value = data.user.height || "";
+                        document.getElementById("weight").value = data.user.weight || "";
+                        document.getElementById("lastDonation").value = data.user.last_donation || "";
+                    } else {
+                        alert("Donor is Ineligible to Donate now.");
+                    }
+                } else {
+                    alert("Donor Not Found. Redirecting to Registration");
+                    window.location.href = "donor.html";
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("An Error occurred while Checking the Donor.");
+            }
+        }
+        async function updateUser() {
+            const userId = document.getElementById("userId").value;
+            const location = document.getElementById("location").value;
+            const mobilep = document.getElementById("mobilep").value;
+            const age = document.getElementById("age").value;
+            const height = document.getElementById("height").value;
+            const weight = document.getElementById("weight").value;
+            const lastDonation = document.getElementById("lastDonation").value;
+            try {
+                const response = await fetch("http://localhost:3000/update-user", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ userId, age, location, mobilep, weight, height, lastDonation })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    alert("Donor Details Updated Successfully");
+                } else {
+                    alert("Error Updating Donor.");
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("An Error occurred while Updating the Donor.");
+            }
+        }
+    </script>
+</body>
+
+</html>

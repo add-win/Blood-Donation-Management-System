@@ -1,0 +1,119 @@
+*{
+  padding: 0;
+  margin: 0;
+}
+.form{
+  display:flex;
+  flex-direction: column;  
+  height:280px;
+  width:250px;
+  border: 1px solid black;
+  align-items: center;
+  margin: auto;
+  margin-top: 250px;
+  background-color: rgba(0, 0, 0, 0.5);
+  box-shadow: inset -5px -5px rgba(0, 0, 0, 0.5) ;
+  border-radius: 25px;
+}
+.form h1{
+    text-transform: capitalize;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+    margin:25px;
+}
+.box,#box{
+    padding:10px;
+    margin:15px;
+    width:65%;
+    height: 25px;
+    border: none;
+    outline: none;
+    border-radius:20px ;
+    color:white;
+    box-shadow: inset -5px -5px rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.5);
+}
+#submit{
+    padding: 10px 20px;
+    margin: 10px;
+    width:50%;
+    height: 40px;
+    background-color:rgba(0, 0, 0, 0.5);
+    border-radius: 25px;
+    box-shadow: inset -5px -5px rgba(0, 0, 0, 0.5);
+    border: none;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+.back-video{
+  position:absolute;
+  right:0;
+  bottom:0;
+  z-index: -1;
+}
+.container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.image{
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 300px;
+  margin-bottom: 300px;
+}
+@media (min-aspect-ratio: 16/9) {
+  .back-video {
+    width: 100%;
+    height: auto;
+  }
+  .form{
+    display:flex;
+    flex-direction: column;  
+    height:300px;
+    width:300px;
+    border: 1px solid black;
+    align-items: center;
+    margin: auto;
+    margin-top: 250px;
+    background-color: rgba(0, 0, 0, 0.5);
+    box-shadow: inset -5px -5px rgba(0, 0, 0, 0.5) ;
+    border-radius: 25px;
+  }
+}
+@media (max-aspect-ratio: 16/9) {
+  .back-video {
+    width: auto;
+    height: 100%;
+  }
+  .form{
+    display:flex;
+    flex-direction: column;  
+    height:300px;
+    width:300px;
+    border: 1px solid black;
+    align-items: center;
+    margin: auto;
+    margin-top: 250px;
+    background-color: rgba(0, 0, 0, 0.5);
+    box-shadow: inset -5px -5px rgba(0, 0, 0, 0.5) ;
+    border-radius: 25px;
+  }
+}
+@media (max-width: 767px){
+  .back-video{
+    display: none;
+  }
+  body{
+    background: url(./img1.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position:center;
+    height: 100vh;
+  }
+}

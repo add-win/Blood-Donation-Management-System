@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="mbody">
+        <header>
+            <img src="../Logo.jpg" class="logo" width="100" height="100">
+            <h1>Blood Donation Management System</h1>
+            <nav>
+                <ul>
+                    <li><a href="../donor/initial.html">Donation Form</a></li>
+                    <li><a href="../request/request.html">Request Form</a></li>
+                    <li><a href="../new/update.html">Updation</a></li>
+                    <li><a href="../login/login.html">Logout</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section>
+            <h2>Welcome ABC Hospital</h2>
+            <p>Efficiently Providing Blood Donors for Recipients</p>
+        </section>
+
+        <section>
+            <h2>Monthly Statistics</h2>
+            <div class="stats-container">
+                <div class="counter-box">
+                    <div class="counter-wrapper">
+                        <span class="counter" id="counter-donors">1</span><span class="plus">+</span>
+                    </div>
+                    <span class="label">Number of Donors</span>
+                </div>
+
+                <div class="counter-box">
+                    <div class="counter-wrapper">
+                        <span class="counter" id="counter-recipients">1</span><span class="plus">+</span>
+                    </div>
+                    <span class="label">Number of Recipients</span>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Available Blood Details</h2>
+            <div class="blood-container" id="blood-group-container">
+            </div>
+        </section>
+        <section>
+            <h3>Emergency Blood Bank Number (Kerala)</h3>
+            <p>&phone; +91 9988******</p>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2025 Blood Donation Management System</p>
+        <marquee>Donate Blood Save Life You Can Live Through Them!</marquee>
+    </footer>
+
+    <script>
+        function animateCounter(elementId, start, end, increment, delay) {
+            let count = start;
+            const element = document.getElementById(elementId);
+
+            function update() {
+                if (count < end) {
+                    count += increment;
+                    element.textContent = Math.min(count, end);
+                    setTimeout(update, delay);
+                }
+            }
+            update();
+        }
+
+        animateCounter("counter-donors", 1, 100, 5, 100);
+        animateCounter("counter-recipients", 1, 30, 2, 100);
+
+        async function fetchBloodCounts() {
+            try {
+                const response = await fetch("http://localhost:3000/blood-count");
+                const data = await response.json();
+
+                const container = document.getElementById("blood-group-container");
+                container.innerHTML = "";
+
+                data.forEach(item => {
+                    const bloodDiv = document.createElement("div");
+                    bloodDiv.classList.add("blood-box");
+                    bloodDiv.innerHTML = `
+                <div class="blood-group">${item.bgroup}</div>
+                <div class="blood-count">${item.num}</div>
+            `;
+                    container.appendChild(bloodDiv);
+                });
+            } catch (error) {
+                console.error("Error fetching blood counts:", error);
+            }
+        }
+
+        window.onload = fetchBloodCounts;
+
+    </script>
+
+</body>
+
+</html>

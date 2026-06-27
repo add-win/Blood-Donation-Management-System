@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Form</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="stylesheet" href="dstyle.css">
+</head>
+
+<body>
+    <h1>Donors Details</h1>
+    <video autoplay loop muted play-inline class="back-video">
+        <source src="d.mp4" type="video/mp4">
+    </video>
+    <div class="form-container">
+        <div class="container">
+            <form style="font-size: 20px;" id="donorForm">
+                <label for="did">User ID:</label><br />
+                <input type="text" class="input-field" id="did" name="d_id" placeholder="Enter User ID"
+                    required>
+                <br><br>
+                <label for="dname">Name:</label><br />
+                <input type="text" class="input-field" id="dname" name="name" placeholder="Enter Name" required>
+                <br><br>
+                <label for="dblood">Blood Group:</label><br />
+                <input type="text" id="dblood" name="bloodType" list="bloodTypes" placeholder="Select Blood Group"
+                    class="input-field" required>
+                <datalist id="bloodTypes">
+                    <option value="A+"></option>
+                    <option value="A-"></option>
+                    <option value="B+"></option>
+                    <option value="B-"></option>
+                    <option value="AB+"></option>
+                    <option value="AB-"></option>
+                    <option value="O+"></option>
+                    <option value="O-"></option>
+                </datalist>
+                <br><br>
+                <label for="dlocation">Location:</label><br />
+                <input type="text" class="input-field" id="dlocation" name="location" placeholder="Enter Location"
+                    required>
+                <br><br>
+                <label for="dmobile">Mobile Number:</label><br />
+                <input type="tel" class="input-field" id="dmobile" name="mobile" placeholder="Enter Mobile Number"
+                    required>
+                <br><br>
+            </form>
+        </div>
+        <div class="container">
+            <form style="font-size: 20px;" id="donorForm">
+                <label for="dage">Age:</label><br />
+                <input type="number" class="input-field" placeholder="Enter Age" id="dage" name="age" required>
+                <br><br>
+                <label for="dheight">Height:</label><br />
+                <input type="number" class="input-field" id="dheight" name="height" placeholder="Enter Height" required>
+                <br><br>
+                <label for="dweight">Weight:</label><br />
+                <input type="number" class="input-field" placeholder="Enter Weight" id="dweight" name="weight" required>
+                <br><br>
+                <label for="ddate">Donation Date:</label>
+                <input type="date" class="input-field" id="ddate" name="donation_date">
+                <br><br>
+                <label for="dgender">Gender:</label><br />
+                <input type="text" id="dgender" name="gender" list="genderList" placeholder="Select Gender"
+                    class="input-field" required>
+                <datalist id="genderList">
+                    <option value="Male"></option>
+                    <option value="Female"></option>
+                </datalist>
+                <br><br>
+            </form>
+        </div>
+    </div>
+    <div class="button-container">
+        <button type="button" class="submit" style="font-size: 16px;"><a href="../home/index.html"
+                style="text-decoration: none; color: inherit;">Home</a></button>
+        <button type="reset" class="submit" style="font-size: 16px;" onclick="clearForms()">Clear</button>
+        <button type="submit" class="submit" style="font-size: 16px;" id="submitBtn">Submit</button>
+    </div>
+
+    <script>
+        function clearForms() {
+            document.querySelectorAll("form").forEach(form => form.reset());
+        }
+        document.getElementById("submitBtn").addEventListener("click", async function (e) {
+            e.preventDefault();
+            const donorData = {
+                d_id: document.getElementById("did").value,
+                name: document.getElementById("dname").value,
+                bloodType: document.getElementById("dblood").value,
+                location: document.getElementById("dlocation").value,
+                mobile: document.getElementById("dmobile").value,
+                age: document.getElementById("dage").value,
+                height: document.getElementById("dheight").value,
+                weight: document.getElementById("dweight").value,
+                donation_date: document.getElementById("ddate").value,
+                gender: document.getElementById("dgender").value
+            };
+            if (!donorData.d_id || !donorData.name || !donorData.bloodType || !donorData.location || !donorData.mobile ||
+                !donorData.age || !donorData.height || !donorData.weight || !donorData.donation_date || !donorData.gender) {
+                alert("Please fill in all Required Fields.");
+                return;
+            }
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(donorData.mobile)) {
+                alert("Please Enter a valid 10-digit Mobile Number");
+                return;
+            }
+            if (donorData.age < 18 || donorData.age > 65) {
+                alert("Eligible Donors must be between 18 and 65 years old.");
+                return;
+            }
+            const validBloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+            if (!validBloodGroups.includes(donorData.bloodType)) {
+                alert("Please Select a Valid Blood Group");
+                return;
+            }
+            try {
+                const response = await fetch("http://localhost:3000/donateblood", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(donorData)
+                });
+                const result = await response.json();
+                alert(result.message);
+                document.querySelectorAll("form").forEach(form => form.reset());
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Failed to Submit Donation Form");
+            }
+        });
+    </script>
+</body>
+
+</html>
